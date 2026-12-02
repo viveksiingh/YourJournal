@@ -1,0 +1,20 @@
+{
+  "account": {
+    "id": "main",
+    "name": "Main Account",
+    "broker": "Demo Broker",
+    "startingBalance": 10000,
+    "currency": "USD",
+    "defaultRiskPct": 1
+  },
+  "closedTradesHistory": [],
+  "openPositions": [],
+  "brokerAccounts": [],
+  "connections": {},
+  "brokerFeed": {
+    "closedPositions": [],
+    "openPositions": [],
+    "syncedIds": [],
+    "lastOpenSignature": "[]"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "yourjournal",
+  "version": "1.0.0",
+  "description": "Trading journal — hide trade log by default, reveal when logged in & connected to a broker",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

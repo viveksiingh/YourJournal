@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YourJournal — Trade with receipts</title>
+  <meta name="description" content="Log every trade, see your real edge, and build discipline with YourJournal — a fast, private trading journal." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0B0D14" />
+
+  <script>
+    document.documentElement.classList.add('js');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg-3d-candles" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="logo" aria-label="YourJournal home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="1.8" />
+            <path d="M8 8v3m4-5v5m4-2v2M8 17l2.5-3 2 1.5L17 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>Your<span class="logo-accent">Journal</span></span>
+      </a>
+
+      <nav class="nav" id="primaryNav" aria-label="Primary">
+        <a class="nav-link is-active" href="#products">Products</a>
+        <a class="nav-link" href="#ai">AI</a>
+        <a class="nav-link" href="#platform">Platform</a>
+        <a class="nav-link" href="#journal">Journal</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="guest-actions" id="guestActions">
+          <button type="button" class="btn btn-ghost btn-small" data-auth="login">Log In</button>
+          <button type="button" class="btn btn-primary btn-small" data-auth="register">Get Started &gt;</button>
+        </div>
+        <div class="user-actions" id="userActions" hidden>
+          <span class="user-badge">
+            <span class="user-avatar" id="userAvatar">J</span>
+            <span id="userName">Trader</span>
+          </span>
+          <button type="button" class="btn btn-primary btn-small" id="openAppBtn">Open App</button>
+          <button type="button" class="btn btn-ghost btn-small" id="logoutBtn">Log Out</button>
+        </div>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="glow glow-purple"></div>
+        <div class="glow glow-green"></div>
+        <div class="grid-lines"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="badge reveal"><span class="badge-dot"></span> Built for traders who keep receipts</p>
+
+          <h1 class="reveal">
+            Journal every trade.<br />
+            Master every <span class="gradient-text">decision.</span>
+          </h1>
+
+          <p class="lede reveal">
+            YourJournal turns your trades into clear, actionable data. Log entries,
+            exits and risk — then see the patterns that actually make you money.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#journal">
+              Open your journal
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#products">Explore products</a>
+          </div>
+
+          <div class="hero-proof reveal">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7"/></svg>
+            <span>Private by default — your trades stay in this browser</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="YourJournal dashboard preview">
+          <div class="orb" aria-hidden="true"></div>
+
+          <div class="dash">
+            <div class="dash-head">
+              <div>
+                <p class="dash-eyebrow">PORTFOLIO</p>
+                <p class="dash-title">Performance overview</p>
+              </div>
+              <span class="pill pill-live"><i></i> Live</span>
+            </div>
+
+            <div class="dash-chart-wrap">
+              <svg class="dash-chart" viewBox="0 0 420 140" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="heroLine" x1="0" y1="0" x2="420" y2="0">
+                    <stop offset="0" stop-color="#635BFF" />
+                    <stop offset="1" stop-color="#10B981" />
+                  </linearGradient>
+                  <linearGradient id="heroFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#635BFF" stop-opacity=".28" />
+                    <stop offset="1" stop-color="#635BFF" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path id="heroEquityArea" fill="url(#heroFill)" d="" />
+                <path id="heroEquityLine" fill="none" stroke="url(#heroLine)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" d="" />
+              </svg>
+            </div>
+
+            <div class="dash-stats">
+              <div>
+                <p>Net P&amp;L</p>
+                <strong data-stat="net" class="up">—</strong>
+              </div>
+              <div>
+                <p>Win rate</p>
+                <strong data-stat="win">—</strong>
+              </div>
+              <div>
+                <p>Profit factor</p>
+                <strong data-stat="pf">—</strong>
+              </div>
+            </div>
+
+            <div class="dash-trades" id="heroTrades" aria-label="Recent trades"></div>
+          </div>
+
+          <div class="float-chip" aria-hidden="true">
+            <span class="chip-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div><p>Discipline score</p><strong>92 / 100</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STAT STRIP ============ -->
+    <section class="stat-strip" aria-label="Journal summary">
+      <div class="container stat-strip-inner">
+        <div>
+          <p>Net P&amp;L</p>
+          <strong data-stat="net">—</strong>
+        </div>
+        <div>
+          <p>Win rate</p>
+          <strong data-stat="win">—</strong>
+        </div>
+        <div>
+          <p>Profit factor</p>
+          <strong data-stat="pf">—</strong>
+        </div>
+        <div>
+          <p>Trades logged</p>
+          <strong data-stat="count">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">The edge</p>
+          <h2 class="reveal">Less guesswork. <span class="gradient-text">More clarity.</span></h2>
+          <p class="section-sub reveal">
+            Everything you need to review a trade in minutes — and spot the habits
+            that cost you, before they cost you again.
+          </p>
+        </div>
+
+        <div class="features">
+          <article class="feature-card reveal">
+            <span class="feature-num">01</span>
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 4h11l3 3v13H5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9h6M9 13h6M9 17h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Log in seconds</h3>
+            <p>Capture entry, exit, size and risk with a form built for speed. No spreadsheets, no tab-hopping.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--delay: 90ms">
+            <span class="feature-num">02</span>
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 18V6m0 12h16M7 15l4-5 3 3 5-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>See your real edge</h3>
+            <p>Equity curves, profit factor and R-multiples show what's working — in numbers you can trust.</p>
+          </article>
+
+          <article class="feature-card reveal" style="--delay: 180ms">
+            <span class="feature-num">03</span>
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 7v5c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V7l-8-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.3 2.3 4.7-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Build discipline</h3>
+            <p>Review wins and losses side by side, flag repeated mistakes, and turn a lucky week into a system.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIX PRODUCTS / TABBED SHOWCASE ============ -->
+    <section class="section section-products" id="products">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">The platform</p>
+          <h2 class="reveal">Six products. <span class="gradient-text">One hub.</span></h2>
+          <p class="section-sub reveal">
+            Capture, test, replay, review and share your trading — all connected in one place.
+          </p>
+        </div>
+
+        <div class="product-tabs reveal" role="tablist" aria-label="YourJournal products">
+          <button type="button" class="product-tab is-active" id="tab-journal" role="tab" aria-selected="true" aria-controls="panel-journal" data-tab="journal">
+            <span class="product-tab__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8m-8 4h8m-8 4h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <span class="product-tab__label">Automated<br />Journal</span>
+          </button>
+
+          <button type="button" class="product-tab" id="tab-backtesting" role="tab" aria-selected="false" aria-controls="panel-backtesting" data-tab="backtesting" tabindex="-1">
+            <span class="product-tab__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19V5m0 14h14M8 16v-4m4 4V8m4 8v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="product-tab__label">Backtesting</span>
+          </button>
+
+          <button type="button" class="product-tab" id="tab-replay" role="tab" aria-selected="false" aria-controls="panel-replay" data-tab="replay" tabindex="-1">
+            <span class="product-tab__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m10 8 6 4-6 4V8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="product-tab__label">Trade Replay</span>
+          </button>
+
+          <button type="button" class="product-tab" id="tab-insights" role="tab" aria-selected="false" aria-controls="panel-insights" data-tab="insights" tabindex="-1">
+            <span class="product-tab__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 3l1.7 4.8L17.5 9.5l-4.8 1.7L11 16l-1.7-4.8L4.5 9.5l4.8-1.7L11 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m18 15 .8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8L18 15Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="product-tab__label">AI Insights</span>
+          </button>
+
+          <button type="button" class="product-tab" id="tab-spaces" role="tab" aria-selected="false" aria-controls="panel-spaces" data-tab="spaces" tabindex="-1">
+            <span class="product-tab__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 19c.6-3 2.7-4.5 5.5-4.5s4.9 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 7.3a2.5 2.5 0 0 1 0 4.9m1 3c2.2.5 3.5 1.8 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <span class="product-tab__label">Spaces</span>
+          </button>
+
+          <button type="button" class="product-tab" id="tab-prop" role="tab" aria-selected="false" aria-controls="panel-prop" data-tab="prop" tabindex="-1">
+            <span class="product-tab__icon">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6l8-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12.5 2 2 4-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="product-tab__label">Prop Firm Sync</span>
+          </button>
+        </div>
+
+        <div class="product-panels reveal">
+          <div class="product-panel is-active" id="panel-journal" role="tabpanel" aria-labelledby="tab-journal" data-panel="journal">
+            <div class="product-panel__copy">
+              <p class="product-kicker">01 / AUTOMATED JOURNAL</p>
+              <h3>Every trade, synced automatically.</h3>
+              <p>Real-time trade syncing from 500+ brokers with auto-tagging, notes, and voice memos. Stop copying fills and start reviewing decisions.</p>
+              <ul class="product-points">
+                <li>500+ broker connections</li>
+                <li>Automatic tags and trade notes</li>
+                <li>Voice memos on any trade</li>
+              </ul>
+              <a class="link-arrow" href="#journal">Open your journal
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <div class="product-panel__visual">
+              <div class="mock">
+                <div class="mock-head">
+                  <div><p class="mock-eyebrow">SYNC STATUS</p><p class="mock-title">All accounts connected</p></div>
+                  <span class="mock-badge mock-badge--green">500+ brokers</span>
+                </div>
+                <div class="mock-list">
+                  <div class="mock-row"><span class="broker-mark">M</span><div><p>MetaTrader 5</p><small>3 accounts · live</small></div><span class="mock-check">✓</span></div>
+                  <div class="mock-row"><span class="broker-mark broker-mark--purple">N</span><div><p>NinjaTrader</p><small>1 account · live</small></div><span class="mock-check">✓</span></div>
+                  <div class="mock-row"><span class="broker-mark broker-mark--blue">IB</span><div><p>Interactive Brokers</p><small>2 accounts · live</small></div><span class="mock-check">✓</span></div>
+                </div>
+                <div class="mock-foot"><span class="mini-dot"></span> Last synced just now</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-panel" id="panel-backtesting" role="tabpanel" aria-labelledby="tab-backtesting" data-panel="backtesting" data-hidden-panel hidden>
+            <div class="product-panel__copy">
+              <p class="product-kicker">02 / BACKTESTING</p>
+              <h3>Test the idea before you risk it.</h3>
+              <p>Historical tick data and bar-by-bar strategy testing to evaluate win rates and drawdowns — with results you can actually trust.</p>
+              <ul class="product-points">
+                <li>Tick-level historical data</li>
+                <li>Bar-by-bar strategy execution</li>
+                <li>Win rate and drawdown reports</li>
+              </ul>
+            </div>
+            <div class="product-panel__visual">
+              <div class="mock">
+                <div class="mock-head">
+                  <div><p class="mock-eyebrow">STRATEGY TEST</p><p class="mock-title">Absorption Reversal</p></div>
+                  <span class="mock-badge">10y tick data</span>
+                </div>
+                <div class="metric-row">
+                  <div><p>Win rate</p><strong class="up">62%</strong></div>
+                  <div><p>Max DD</p><strong class="down">-8.4%</strong></div>
+                  <div><p>Trades</p><strong>1,248</strong></div>
+                </div>
+                <div class="bars" aria-hidden="true">
+                  <i style="--h: 42%"></i><i style="--h: 58%"></i><i style="--h: 35%"></i><i style="--h: 72%"></i><i style="--h: 51%"></i><i style="--h: 84%"></i><i style="--h: 46%"></i><i style="--h: 68%"></i><i style="--h: 39%"></i><i style="--h: 77%"></i>
+                </div>
+                <div class="mock-foot"><span class="mini-dot"></span> Realistic fills, no hindsight</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-panel" id="panel-replay" role="tabpanel" aria-labelledby="tab-replay" data-panel="replay" data-hidden-panel hidden>
+            <div class="product-panel__copy">
+              <p class="product-kicker">03 / TRADE REPLAY</p>
+              <h3>Watch the trade unfold, bar by bar.</h3>
+              <p>Bar-by-bar chart playback synced with your fills, drawing tools, and shared spaces. Replay the moment — not just the result.</p>
+              <ul class="product-points">
+                <li>Synced fills on the chart</li>
+                <li>Drawing tools and annotations</li>
+                <li>Shared replay spaces with your team</li>
+              </ul>
+            </div>
+            <div class="product-panel__visual">
+              <div class="mock">
+                <div class="mock-head">
+                  <div><p class="mock-eyebrow">TRADE REPLAY</p><p class="mock-title">EURUSD · Replay</p></div>
+                  <span class="mock-badge">Bar 48 / 92</span>
+                </div>
+                <div class="replay-chart" aria-hidden="true">
+                  <svg viewBox="0 0 320 120" preserveAspectRatio="none">
+                    <path d="M0 92 30 80 60 86 90 54 120 64 150 38 180 52 210 30 240 44 270 22 320 34" fill="none" stroke="#635BFF" stroke-width="2.2" stroke-linejoin="round"/>
+                    <circle cx="150" cy="38" r="4" fill="#10B981" />
+                    <circle cx="240" cy="44" r="4" fill="#F43F5E" />
+                  </svg>
+                </div>
+                <div class="replay-controls">
+                  <span class="play-btn">▶</span>
+                  <div class="progress"><i style="width: 52%"></i></div>
+                  <span class="speed">1×</span>
+                </div>
+                <div class="mock-foot"><span class="mini-dot"></span> Fills and drawings replay in sync</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-panel" id="panel-insights" role="tabpanel" aria-labelledby="tab-insights" data-panel="insights" data-hidden-panel hidden>
+            <div class="product-panel__copy">
+              <p class="product-kicker">04 / AI INSIGHTS</p>
+              <h3>Ask your journal anything.</h3>
+              <p>AI-driven analysis of trade leaks, behavior patterns, and a plain-English Q&amp;A assistant trained on 20.2B trades.</p>
+              <ul class="product-points">
+                <li>Trade leak detection</li>
+                <li>Behavior pattern analysis</li>
+                <li>Plain-English assistant</li>
+              </ul>
+            </div>
+            <div class="product-panel__visual">
+              <div class="mock">
+                <div class="mock-head">
+                  <div><p class="mock-eyebrow">AI INSIGHTS</p><p class="mock-title">Ask your journal</p></div>
+                  <span class="mock-badge mock-badge--green">20.2B trades</span>
+                </div>
+                <div class="ai-prompt">“Why did my IWM trades underperform?”</div>
+                <div class="ai-answer"><span class="ai-avatar">✦</span><p>You exit winners 40% earlier after 11:00 — the leak is timing, not the setup.</p></div>
+                <div class="ai-tags"><span>Behavior pattern</span><span>Trade leak</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-panel" id="panel-spaces" role="tabpanel" aria-labelledby="tab-spaces" data-panel="spaces" data-hidden-panel hidden>
+            <div class="product-panel__copy">
+              <p class="product-kicker">05 / SPACES</p>
+              <h3>Trade together, privately.</h3>
+              <p>Private, invite-only community rooms for shared trades, live reactions, and leaderboards — with the right people in the room.</p>
+              <ul class="product-points">
+                <li>Invite-only rooms</li>
+                <li>Shared trades and live reactions</li>
+                <li>Leaderboards that keep it friendly</li>
+              </ul>
+            </div>
+            <div class="product-panel__visual">
+              <div class="mock">
+                <div class="mock-head">
+                  <div><p class="mock-eyebrow">SPACES</p><p class="mock-title">NY Session Room</p></div>
+                  <span class="mock-badge">Invite only</span>
+                </div>
+                <div class="mock-list">
+                  <div class="mock-row"><span class="broker-mark">1</span><div><p>Lena</p><small>12 trades · 71% wins</small></div><span class="up">+$1,840</span></div>
+                  <div class="mock-row"><span class="broker-mark broker-mark--purple">2</span><div><p>Marcus</p><small>9 trades · 66% wins</small></div><span class="up">+$1,120</span></div>
+                  <div class="mock-row"><span class="broker-mark broker-mark--blue">3</span><div><p>Aisha</p><small>15 trades · 60% wins</small></div><span class="up">+$940</span></div>
+                </div>
+                <div class="mock-foot"><span class="mini-dot"></span> 🔥 12 reactions · live now</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-panel" id="panel-prop" role="tabpanel" aria-labelledby="tab-prop" data-panel="prop" data-hidden-panel hidden>
+            <div class="product-panel__copy">
+              <p class="product-kicker">06 / PROP FIRM SYNC</p>
+              <h3>Stay inside the rules, in real time.</h3>
+              <p>Real-time monitoring of profit targets and drawdown rules across major prop firms like FTMO, TopStep, and Apex.</p>
+              <ul class="product-points">
+                <li>Profit target tracking</li>
+                <li>Drawdown rule alerts</li>
+                <li>FTMO, TopStep and Apex support</li>
+              </ul>
+            </div>
+            <div class="product-panel__visual">
+              <div class="mock">
+                <div class="mock-head">
+                  <div><p class="mock-eyebrow">PROP FIRM SYNC</p><p class="mock-title">FTMO Challenge</p></div>
+                  <span class="mock-badge mock-badge--green">Live</span>
+                </div>
+                <div class="rule">
+                  <div class="rule-row"><p>Profit target</p><strong>7.2% / 10%</strong></div>
+                  <div class="meter"><i class="meter-fill--green" style="width: 72%"></i></div>
+                </div>
+                <div class="rule">
+                  <div class="rule-row"><p>Max drawdown</p><strong>3.1% / 5%</strong></div>
+                  <div class="meter"><i style="width: 62%"></i></div>
+                </div>
+                <div class="firm-chips"><span>FTMO</span><span>TopStep</span><span>Apex</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ZELLA AI ============ -->
+    <section class="section section-ai" id="ai">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">Zella AI</p>
+          <h2 class="reveal">An AI that knows <span class="gradient-text">your trading.</span></h2>
+          <p class="section-sub reveal">
+            Conversation-grounded guidance and always-on agents, built on your own journal data.
+          </p>
+        </div>
+
+        <div class="ai-layout">
+          <div class="card ai-conversation reveal">
+            <div class="card-head">
+              <div>
+                <p class="card-eyebrow">ZELLA AI</p>
+                <h3>Ask, learn, improve</h3>
+              </div>
+              <span class="mock-badge mock-badge--green">100% private</span>
+            </div>
+
+            <div class="ai-mode-switch" role="group" aria-label="AI view">
+              <button type="button" class="ai-mode-btn is-active" data-ai-mode="conversation" aria-pressed="true">Conversation</button>
+              <button type="button" class="ai-mode-btn" data-ai-mode="patterns" aria-pressed="false">Pattern detection</button>
+            </div>
+
+            <div class="ai-mode-panel" data-ai-panel="conversation">
+              <div class="chat">
+                <div class="chat-bubble chat-bubble--user">Why did my Tuesday trades give back so much?</div>
+                <div class="chat-bubble chat-bubble--ai">You cut winners 38% earlier after 11:00 and re-entered the same setup four times. That's a timing leak, not an edge problem.</div>
+              </div>
+              <p class="ai-footnote">Grounded in your journal · No generic advice</p>
+            </div>
+
+            <div class="ai-mode-panel" data-ai-panel="patterns" hidden>
+              <div class="pattern-list">
+                <div class="pattern-row">
+                  <span class="pattern-dot pattern-dot--red"></span>
+                  <div><p>Early exits after 11:00</p><small>18 occurrences · costs ~1.2R average</small></div>
+                  <span class="mock-badge">High</span>
+                </div>
+                <div class="pattern-row">
+                  <span class="pattern-dot pattern-dot--purple"></span>
+                  <div><p>Revenue-target sizing spikes</p><small>11 occurrences · larger after losses</small></div>
+                  <span class="mock-badge">Medium</span>
+                </div>
+                <div class="pattern-row">
+                  <span class="pattern-dot pattern-dot--green"></span>
+                  <div><p>Opening Drive setup is your edge</p><small>64% win rate over 42 trades</small></div>
+                  <span class="mock-badge mock-badge--green">Strength</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ai-side">
+            <div class="privacy-callout reveal">
+              <span class="privacy-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7"/></svg>
+              </span>
+              <div>
+                <strong>100% data privacy</strong>
+                <p>Your trades and conversations stay yours — never shared, sold, or used to train public models.</p>
+              </div>
+            </div>
+
+            <div class="ai-agent-grid">
+              <article class="agent-card reveal">
+                <span class="agent-icon">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="m8 12.5 2.5 2.5L16 9.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div class="agent-head"><h3>Discipline / Habit</h3></div>
+                <p>Flags repeated rule breaks and helps you build consistent trading habits.</p>
+                <span class="agent-status"><i></i> Active</span>
+              </article>
+
+              <article class="agent-card reveal" style="--delay: 70ms">
+                <span class="agent-icon">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6l8-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 8v5m0 3h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+                </span>
+                <div class="agent-head"><h3>Guardrails / Risk</h3></div>
+                <p>Warns when sizing, streaks or drawdown drift away from your plan.</p>
+                <span class="agent-status"><i></i> Active</span>
+              </article>
+
+              <article class="agent-card reveal" style="--delay: 140ms">
+                <span class="agent-icon">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4a6 6 0 0 0-6 6c0 2.5 1.5 4 3 5v3h6v-3c1.5-1 3-2.5 3-5a6 6 0 0 0-6-6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 21h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </span>
+                <div class="agent-head"><h3>Mindset / Sentiment</h3></div>
+                <p>Spots emotional patterns like revenge trading and tilt before they escalate.</p>
+                <span class="agent-status"><i></i> Active</span>
+              </article>
+
+              <article class="agent-card reveal" style="--delay: 210ms">
+                <span class="agent-icon">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="9" cy="7" r="2" fill="#0B0D14" stroke="currentColor" stroke-width="1.7"/><circle cx="15" cy="12" r="2" fill="#0B0D14" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="17" r="2" fill="#0B0D14" stroke="currentColor" stroke-width="1.7"/></svg>
+                </span>
+                <div class="agent-head"><h3>Your Rules / Custom</h3></div>
+                <p>Follows your own playbook and tracks adherence trade by trade.</p>
+                <span class="agent-status"><i></i> Active</span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTIONS 1–5 / PLATFORM WORKFLOW ============ -->
+    <section class="section section-platform" id="platform">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">The workflow</p>
+          <h2 class="reveal">From sync to <span class="gradient-text">system.</span></h2>
+          <p class="section-sub reveal">
+            Five connected stages turn a pile of trades into a repeatable process you can trust.
+          </p>
+        </div>
+
+        <div class="steps">
+          <article class="step reveal">
+            <div class="step-num">01</div>
+            <div class="step-body">
+              <p class="step-label">SECTION 1 · AUTOMATED JOURNALING</p>
+              <h3>Every broker, one clean ledger.</h3>
+              <p>Multi-broker integration with MT4/MT5, NinjaTrader, Interactive Brokers and more. Trades sync automatically, statistics calculate themselves, and you can run unlimited accounts.</p>
+              <div class="step-chips"><span>MT4 / MT5</span><span>NinjaTrader</span><span>Interactive Brokers</span><span>Unlimited accounts</span></div>
+            </div>
+            <div class="step-visual">
+              <div class="mini-card">
+                <p class="mini-title">Synced accounts</p>
+                <div class="mini-item"><span>MetaTrader 5</span><strong>3 accounts</strong></div>
+                <div class="mini-item"><span>NinjaTrader</span><strong>1 account</strong></div>
+                <div class="mini-item"><span>Interactive Brokers</span><strong>2 accounts</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="step reveal">
+            <div class="step-num">02</div>
+            <div class="step-body">
+              <p class="step-label">SECTION 2 · TRADE ANALYSIS</p>
+              <h3>Find the mistake before it repeats.</h3>
+              <p>Structured post-trade reviews surface errors and put risk management under a microscope. Review the decision, not just the P&amp;L.</p>
+              <div class="step-chips"><span>Post-trade review</span><span>Error identification</span><span>Risk evaluation</span></div>
+            </div>
+            <div class="step-visual">
+              <div class="mini-card">
+                <p class="mini-title">Review checklist</p>
+                <div class="mini-item"><span>Entry confirmation</span><strong class="up">✓</strong></div>
+                <div class="mini-item"><span>Stop placement</span><strong class="down">!</strong></div>
+                <div class="mini-item"><span>Position sizing</span><strong class="up">✓</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="step reveal">
+            <div class="step-num">03</div>
+            <div class="step-body">
+              <p class="step-label">SECTION 3 · DATA-DRIVEN REPORTS</p>
+              <h3>50+ reports, zero guesswork.</h3>
+              <p>Visual reports track performance, uncover behavioral trends, and summarize your strengths and weaknesses in plain numbers.</p>
+              <div class="step-chips"><span>50+ reports</span><span>Behavioral trends</span><span>Strengths &amp; weaknesses</span></div>
+            </div>
+            <div class="step-visual">
+              <div class="mini-card">
+                <p class="mini-title">Report library</p>
+                <div class="mini-grid"><span>Equity</span><span>Win rate</span><span>R:R</span><span>Drawdown</span><span>Time of day</span><span>Behavior</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="step reveal">
+            <div class="step-num">04</div>
+            <div class="step-body">
+              <p class="step-label">SECTION 4 · PLAYBOOKS</p>
+              <h3>Turn a good setup into a rule.</h3>
+              <p>Define, track and analyze your strategy rules over time. Playbooks keep setups like Absorption Reversal and Opening Drive honest and measurable.</p>
+              <div class="step-chips"><span>Absorption Reversal</span><span>Opening Drive</span><span>Rule tracking</span></div>
+            </div>
+            <div class="step-visual">
+              <div class="mini-card">
+                <p class="mini-title">Your playbooks</p>
+                <div class="mini-item"><span>Absorption Reversal</span><strong>18 trades</strong></div>
+                <div class="mini-item"><span>Opening Drive</span><strong>11 trades</strong></div>
+                <div class="mini-item"><span>Rule adherence</span><strong class="up">86%</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="step reveal">
+            <div class="step-num">05</div>
+            <div class="step-body">
+              <p class="step-label">SECTION 5 · BACKTESTING &amp; REPLAY</p>
+              <h3>Test it. Watch it. Refine it.</h3>
+              <p>Integrated workflows combine backtesting, historical trade replays and performance metrics — so every strategy gets refined with evidence.</p>
+              <div class="step-chips"><span>Backtesting</span><span>Historical replay</span><span>Performance metrics</span></div>
+            </div>
+            <div class="step-visual">
+              <div class="mini-card">
+                <p class="mini-title">Refinement loop</p>
+                <div class="mini-flow"><span>Backtest</span><b>→</b><span>Replay</span><b>→</b><span>Metrics</span></div>
+                <div class="mini-item"><span>Strategy confidence</span><strong class="up">High</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="step reveal">
+            <div class="step-num">06</div>
+            <div class="step-body">
+              <p class="step-label">SECTION 6 · COMMUNITY</p>
+              <h3>Grow with thousands of traders.</h3>
+              <p>Join 10k+ members across 150+ communities and 100+ webinars. Share trades, ask questions, and learn from people who actually journal.</p>
+              <div class="step-chips"><span>10k+ members</span><span>150+ communities</span><span>100+ webinars</span></div>
+              <button type="button" class="link-arrow" data-auth="register">Get Started Today&gt;</button>
+            </div>
+            <div class="step-visual">
+              <div class="community-stack">
+                <div class="community-card">
+                  <span class="community-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 11v5c0 2 2.7 3.5 6 3.5s6-1.5 6-3.5v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  </span>
+                  <div><h4>Zella University</h4><p>Structured courses from first trade to advanced playbooks.</p></div>
+                </div>
+                <div class="community-card">
+                  <span class="community-icon">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19c.6-3 2.7-4.5 5.5-4.5s4.9 1.5 5.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16 8h5m-2.5-2.5v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                  </span>
+                  <div><h4>Mentor Mode</h4><p>Get paired with experienced traders for real, actionable feedback.</p></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRADER GRID ============ -->
+    <section class="section section-traders" id="traders">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">Trader grid</p>
+          <h2 class="reveal">Perfect fit for <span class="gradient-text">every trader.</span></h2>
+          <p class="section-sub reveal">
+            Prominent traders and educators who turn their journal into an edge — across every style and market.
+          </p>
+        </div>
+
+        <div class="trader-grid">
+          <article class="trader-card is-featured reveal">
+            <span class="trader-avatar">KN</span>
+            <div class="trader-info"><h3>Kyle Ng</h3><p>@kyleNg</p></div>
+            <span class="trader-tag">Price action</span>
+            <span class="featured-pill">Featured</span>
+          </article>
+          <article class="trader-card is-featured reveal" style="--delay: 50ms">
+            <span class="trader-avatar trader-avatar--purple">AS</span>
+            <div class="trader-info"><h3>Austin Silver</h3><p>@austinSilver</p></div>
+            <span class="trader-tag">Options</span>
+            <span class="featured-pill">Featured</span>
+          </article>
+          <article class="trader-card is-featured reveal" style="--delay: 100ms">
+            <span class="trader-avatar trader-avatar--blue">UA</span>
+            <div class="trader-info"><h3>Umar Ashraf</h3><p>@umarAshraf</p></div>
+            <span class="trader-tag">Technical analysis</span>
+            <span class="featured-pill">Featured</span>
+          </article>
+          <article class="trader-card reveal" style="--delay: 150ms">
+            <span class="trader-avatar">AL</span>
+            <div class="trader-info"><h3>Alex Stoykov</h3><p>@alexStoykov</p></div>
+            <span class="trader-tag">Futures</span>
+          </article>
+          <article class="trader-card reveal" style="--delay: 200ms">
+            <span class="trader-avatar trader-avatar--purple">SK</span>
+            <div class="trader-info"><h3>Sahil Kapoor</h3><p>@sahilKapoor</p></div>
+            <span class="trader-tag">Swing trading</span>
+          </article>
+          <article class="trader-card reveal" style="--delay: 250ms">
+            <span class="trader-avatar trader-avatar--blue">ML</span>
+            <div class="trader-info"><h3>Morgan Lee</h3><p>@morganLee</p></div>
+            <span class="trader-tag">Breakouts</span>
+          </article>
+          <article class="trader-card reveal" style="--delay: 300ms">
+            <span class="trader-avatar">RK</span>
+            <div class="trader-info"><h3>Rhea Kapadia</h3><p>@rheaKapadia</p></div>
+            <span class="trader-tag">Risk-first</span>
+          </article>
+          <article class="trader-card reveal" style="--delay: 350ms">
+            <span class="trader-avatar trader-avatar--purple">DP</span>
+            <div class="trader-info"><h3>Daniel Park</h3><p>@danielPark</p></div>
+            <span class="trader-tag">Price action</span>
+          </article>
+          <article class="trader-card reveal" style="--delay: 400ms">
+            <span class="trader-avatar trader-avatar--blue">NV</span>
+            <div class="trader-info"><h3>Nina Valdez</h3><p>@ninaValdez</p></div>
+            <span class="trader-tag">Forex</span>
+          </article>
+          <article class="trader-card reveal" style="--delay: 450ms">
+            <span class="trader-avatar">CO</span>
+            <div class="trader-info"><h3>Chris Ochoa</h3><p>@chrisOchoa</p></div>
+            <span class="trader-tag">Scalping</span>
+          </article>
+          <article class="trader-card reveal" style="--delay: 500ms">
+            <span class="trader-avatar trader-avatar--purple">PS</span>
+            <div class="trader-info"><h3>Priya Shah</h3><p>@priyaShah</p></div>
+            <span class="trader-tag">Educator</span>
+          </article>
+          <article class="trader-card reveal" style="--delay: 550ms">
+            <span class="trader-avatar trader-avatar--blue">JB</span>
+            <div class="trader-info"><h3>Jordan Blake</h3><p>@jordanBlake</p></div>
+            <span class="trader-tag">System trading</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ACCORDION ============ -->
+    <section class="section section-faq" id="faq">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-intro">
+            <p class="eyebrow reveal">FAQ</p>
+            <h2 class="reveal">Questions, <span class="gradient-text">answered.</span></h2>
+            <p class="section-sub reveal">
+              Everything you need to know before you start journaling — from broker syncing to data privacy.
+            </p>
+            <a class="btn btn-primary reveal" href="#journal">
+              Open your journal
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
+          <div class="faq-list reveal">
+            <div class="faq-item is-open">
+              <h3>
+                <button type="button" class="faq-question" id="faq-q1" aria-expanded="true" aria-controls="faq-a1">
+                  <span>What is a trading journal?</span>
+                  <span class="faq-icon" aria-hidden="true"><span class="faq-plus">+</span><span class="faq-minus">−</span></span>
+                </button>
+              </h3>
+              <div class="faq-answer" id="faq-a1" role="region" aria-labelledby="faq-q1" aria-hidden="false">
+                <p>A trading journal records your entries, exits, position size, risk and the reasoning behind each decision. YourJournal does the math for you — P&amp;L, win rate, R-multiples — then surfaces patterns you can't see from any single trade.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button type="button" class="faq-question" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">
+                  <span>Which brokers can I connect?</span>
+                  <span class="faq-icon" aria-hidden="true"><span class="faq-plus">+</span><span class="faq-minus">−</span></span>
+                </button>
+              </h3>
+              <div class="faq-answer" id="faq-a2" role="region" aria-labelledby="faq-q2" aria-hidden="true">
+                <p>MT4 and MT5, NinjaTrader, Interactive Brokers and 500+ other brokers sync in real time. Run unlimited accounts and see every fill in one clean ledger — no manual copying.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button type="button" class="faq-question" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">
+                  <span>Does it work for forex and futures?</span>
+                  <span class="faq-icon" aria-hidden="true"><span class="faq-plus">+</span><span class="faq-minus">−</span></span>
+                </button>
+              </h3>
+              <div class="faq-answer" id="faq-a3" role="region" aria-labelledby="faq-q3" aria-hidden="true">
+                <p>Yes. Forex pairs, futures, stocks, options and crypto all work. P&amp;L is calculated in your currency and R-multiples use the risk you set on each trade, so every market is measured the same way.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button type="button" class="faq-question" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">
+                  <span>Why not just use a spreadsheet?</span>
+                  <span class="faq-icon" aria-hidden="true"><span class="faq-plus">+</span><span class="faq-minus">−</span></span>
+                </button>
+              </h3>
+              <div class="faq-answer" id="faq-a4" role="region" aria-labelledby="faq-q4" aria-hidden="true">
+                <p>Spreadsheets don't sync your fills, draw an equity curve, or flag a behavior leak. YourJournal automates the numbers and adds 50+ visual reports, replay and AI insights — so you review decisions instead of formatting cells.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button type="button" class="faq-question" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">
+                  <span>Is my trading data private?</span>
+                  <span class="faq-icon" aria-hidden="true"><span class="faq-plus">+</span><span class="faq-minus">−</span></span>
+                </button>
+              </h3>
+              <div class="faq-answer" id="faq-a5" role="region" aria-labelledby="faq-q5" aria-hidden="true">
+                <p>Yes. Trades you log here stay in this browser by default. Nothing is shared or sold, and Zella AI is grounded in your own journal data with a 100% data privacy promise.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button type="button" class="faq-question" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">
+                  <span>How does Zella AI work?</span>
+                  <span class="faq-icon" aria-hidden="true"><span class="faq-plus">+</span><span class="faq-minus">−</span></span>
+                </button>
+              </h3>
+              <div class="faq-answer" id="faq-a6" role="region" aria-labelledby="faq-q6" aria-hidden="true">
+                <p>Zella reads your journal conversations and detected patterns, then answers in plain English. Four always-on agents watch discipline, risk guardrails, mindset and your own custom rules.</p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <h3>
+                <button type="button" class="faq-question" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">
+                  <span>How do I get started?</span>
+                  <span class="faq-icon" aria-hidden="true"><span class="faq-plus">+</span><span class="faq-minus">−</span></span>
+                </button>
+              </h3>
+              <div class="faq-answer" id="faq-a7" role="region" aria-labelledby="faq-q7" aria-hidden="true">
+                <p>Open the journal and add a trade — or explore with the six sample trades already loaded. Your stats, equity curve and trade log update instantly. No credit card and no setup required.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ JOURNAL app ============ -->
+    <section class="section section-journal" id="journal">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow reveal">The journal</p>
+          <h2 class="reveal">Your numbers, <span class="gradient-text">no noise.</span></h2>
+          <p class="section-sub reveal">
+            Add a trade and everything below updates instantly. Sample trades are
+            loaded to get you started — clear them to begin fresh.
+          </p>
+        </div>
+
+        <div class="journal-layout">
+          <form class="card trade-form reveal" id="tradeForm" novalidate data-broker-only>
+            <div class="form-head">
+              <h3>New trade</h3>
+              <p>Log the setup, not just the outcome.</p>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="tradeDate">Date</label>
+                <input type="date" id="tradeDate" name="date" aria-describedby="dateError" />
+                <p class="field-error" id="dateError"></p>
+              </div>
+
+              <div class="field">
+                <label for="symbol">Symbol</label>
+                <input type="text" id="symbol" name="symbol" placeholder="SYMBOL" maxlength="10" autocomplete="off" aria-describedby="symbolError" />
+                <p class="field-error" id="symbolError"></p>
+              </div>
+
+              <div class="field field--full">
+                <label for="side">Direction</label>
+                <select id="side" name="side">
+                  <option value="long">Long</option>
+                  <option value="short">Short</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="entry">Entry</label>
+                <input type="number" id="entry" name="entry" placeholder="118.20" step="any" inputmode="decimal" aria-describedby="entryError" />
+                <p class="field-error" id="entryError"></p>
+              </div>
+
+              <div class="field">
+                <label for="exit">Exit</label>
+                <input type="number" id="exit" name="exit" placeholder="126.40" step="any" inputmode="decimal" aria-describedby="exitError" />
+                <p class="field-error" id="exitError"></p>
+              </div>
+
+              <div class="field">
+                <label for="size">Size</label>
+                <input type="number" id="size" name="size" placeholder="100" step="any" min="0" inputmode="decimal" aria-describedby="sizeError" />
+                <p class="field-error" id="sizeError"></p>
+              </div>
+
+              <div class="field">
+                <label for="risk">Risk ($)</label>
+                <input type="number" id="risk" name="risk" placeholder="700" step="any" min="0" inputmode="decimal" aria-describedby="riskError" />
+                <p class="field-error" id="riskError"></p>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit" id="addTradeBtn">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Add trade
+            </button>
+            <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="journal-main">
+            <div class="summary-grid reveal">
+              <div class="card summary-card">
+                <p>Net P&amp;L</p>
+                <strong data-stat="net" class="up">—</strong>
+              </div>
+              <div class="card summary-card">
+                <p>Win rate</p>
+                <strong data-stat="win">—</strong>
+              </div>
+              <div class="card summary-card">
+                <p>Profit factor</p>
+                <strong data-stat="pf">—</strong>
+              </div>
+              <div class="card summary-card">
+                <p>Avg. R</p>
+                <strong data-stat="r" class="up">—</strong>
+              </div>
+            </div>
+
+            <div class="card chart-card reveal">
+              <div class="card-head">
+                <div>
+                  <p class="card-eyebrow">EQUITY CURVE</p>
+                  <h3>Cumulative P&amp;L</h3>
+                </div>
+                <strong id="equityFinal" class="up">—</strong>
+              </div>
+              <svg class="equity-chart" viewBox="0 0 600 180" preserveAspectRatio="none" role="img" aria-label="Cumulative profit and loss chart">
+                <defs>
+                  <linearGradient id="eqLine" x1="0" y1="0" x2="600" y2="0">
+                    <stop offset="0" stop-color="#635BFF" />
+                    <stop offset="1" stop-color="#10B981" />
+                  </linearGradient>
+                  <linearGradient id="eqFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#635BFF" stop-opacity=".25" />
+                    <stop offset="1" stop-color="#635BFF" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path id="equityArea" fill="url(#eqFill)" d="" />
+                <path id="equityLine" fill="none" stroke="url(#eqLine)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" d="" />
+                <circle id="equityDot" r="4" fill="#10B981" stroke="#0B0D14" stroke-width="2" cx="0" cy="0" />
+              </svg>
+            </div>
+
+            <div class="card locked-state" id="journalLocked">
+              <span class="locked-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7"/></svg>
+              </span>
+              <h3>Your real trade history lives here.</h3>
+              <p>Log in and connect your broker account to view your real-time trade history and live equity.</p>
+              <button type="button" class="btn btn-primary" data-connect-broker>Log In / Connect Broker →</button>
+            </div>
+
+            <div class="card table-card reveal" data-broker-only id="journalTradeLogCard">
+              <div class="card-head table-head">
+                <h3>Trade log</h3>
+                <div class="table-tools">
+                  <div class="filters" role="group" aria-label="Filter trades">
+                    <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+                    <button type="button" class="filter-btn" data-filter="wins">Wins</button>
+                    <button type="button" class="filter-btn" data-filter="losses">Losses</button>
+                  </div>
+                  <button type="button" class="text-btn" id="clearAll">Clear all</button>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Trade</th>
+                      <th scope="col">Date</th>
+                      <th scope="col">P&amp;L</th>
+                      <th scope="col">R</th>
+                      <th scope="col"><span class="sr-only">Actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="tradeRows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section section-cta">
+      <div class="container">
+        <div class="cta reveal">
+          <div class="cta-glow" aria-hidden="true"></div>
+          <p class="eyebrow">Next trade</p>
+          <h2>Trade with <span class="gradient-text">receipts.</span></h2>
+          <p class="cta-sub">
+            A better journal won't make every trade a winner — but it will show you
+            exactly which ones are worth taking again.
+          </p>
+          <button type="button" class="btn btn-primary" data-auth="register">
+            Get Started Now&gt;
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="logo" aria-label="YourJournal home">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="1.8" />
+              <path d="M8 8v3m4-5v5m4-2v2M8 17l2.5-3 2 1.5L17 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>Your<span class="logo-accent">Journal</span></span>
+        </a>
+        <p>The journal for traders who measure,<br />review and improve — one trade at a time.</p>
+        <div class="footer-social" aria-label="Social links">
+          <a href="#">X / Twitter</a>
+          <a href="#">Instagram</a>
+          <a href="#">YouTube</a>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <div>
+          <p class="footer-heading">Product</p>
+          <a href="#products">Automated Journal</a>
+          <a href="#products">Backtesting</a>
+          <a href="#products">Trade Replay</a>
+          <a href="#ai">AI Insights</a>
+          <a href="#products">Spaces</a>
+          <a href="#products">Prop Firm Sync</a>
+        </div>
+        <div>
+          <p class="footer-heading">Platform</p>
+          <a href="#platform">Automated Journaling</a>
+          <a href="#platform">Trade Analysis</a>
+          <a href="#platform">Data-Driven Reports</a>
+          <a href="#platform">Playbooks</a>
+          <a href="#platform">Backtesting &amp; Replay</a>
+          <a href="#platform">Community</a>
+        </div>
+        <div>
+          <p class="footer-heading">Company</p>
+          <a href="#faq">FAQ</a>
+          <a href="#traders">Trader Grid</a>
+          <a href="#ai">Zella AI</a>
+          <a href="#journal">Open Journal</a>
+          <a href="#home">Back to top</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="container footer-risk">
+      <p class="footer-heading">Risk disclaimer</p>
+      <p>
+        Trading involves substantial risk of loss and is not suitable for every investor.
+        Past performance is not indicative of future results. YourJournal provides
+        journaling and analytics tools only; it does not offer financial, investment, or
+        trading advice. Always do your own research and trade only with capital you can
+        afford to lose.
+      </p>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> YourJournal. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#faq">FAQ</a>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ AUTH MODAL ============ -->
+  <div class="modal-overlay" id="authOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button type="button" class="modal-close" id="authClose" aria-label="Close">×</button>
+
+      <div class="auth-head">
+        <span class="auth-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 8v3m4-5v5m4-2v2M8 17l2.5-3 2 1.5L17 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <p class="eyebrow">Member access</p>
+        <h2 id="authTitle">Welcome to YourJournal</h2>
+        <p class="auth-sub">Log in or create your free account to open the member dashboard.</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication">
+        <button type="button" class="auth-tab is-active" id="authTabLogin" role="tab" aria-selected="true" aria-controls="loginForm" data-auth-tab="login">Log In</button>
+        <button type="button" class="auth-tab" id="authTabRegister" role="tab" aria-selected="false" aria-controls="registerForm" data-auth-tab="register" tabindex="-1">Register</button>
+      </div>
+
+      <form class="auth-form" id="loginForm" data-auth-form="login" novalidate>
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" name="email" placeholder="trader@company.com" autocomplete="email" aria-describedby="loginEmailError" />
+          <p class="field-error" id="loginEmailError"></p>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password" placeholder="••••••••" autocomplete="current-password" aria-describedby="loginPasswordError" />
+          <p class="field-error" id="loginPasswordError"></p>
+        </div>
+        <button type="button" class="auth-forgot" id="forgotPassword">Forgot password?</button>
+        <button type="submit" class="btn btn-primary btn-block">Log In to YourJournal →</button>
+      </form>
+
+      <form class="auth-form" id="registerForm" data-auth-form="register" novalidate hidden>
+        <div class="field">
+          <label for="registerName">Full Name</label>
+          <input type="text" id="registerName" name="name" placeholder="Jane Cooper" autocomplete="name" aria-describedby="registerNameError" />
+          <p class="field-error" id="registerNameError"></p>
+        </div>
+        <div class="field">
+          <label for="registerEmail">Email Address</label>
+          <input type="email" id="registerEmail" name="email" placeholder="trader@company.com" autocomplete="email" aria-describedby="registerEmailError" />
+          <p class="field-error" id="registerEmailError"></p>
+        </div>
+        <div class="field">
+          <label for="registerMarket">Primary Market</label>
+          <select id="registerMarket" name="market" aria-describedby="registerMarketError">
+            <option value="">Choose a market</option>
+            <option value="Stocks">Stocks</option>
+            <option value="Futures">Futures</option>
+            <option value="Forex">Forex</option>
+            <option value="Options">Options</option>
+            <option value="Crypto">Crypto</option>
+          </select>
+          <p class="field-error" id="registerMarketError"></p>
+        </div>
+        <div class="field">
+          <label for="registerPassword">Password</label>
+          <input type="password" id="registerPassword" name="password" placeholder="At least 6 characters" autocomplete="new-password" aria-describedby="registerPasswordError" />
+          <p class="field-error" id="registerPasswordError"></p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Free Account →</button>
+      </form>
+
+      <div class="auth-divider"><span>or</span></div>
+      <button type="button" class="btn btn-ghost btn-block" id="googleBtn">
+        <span class="google-g" aria-hidden="true">G</span>
+        Continue with Google
+      </button>
+      <p class="auth-note" id="authNote" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- ============ MEMBER DASHBOARD ============ -->
+  <div class="dashboard-overlay" id="dashboardOverlay" hidden>
+    <div class="dashboard">
+      <header class="dashboard-header">
+        <div class="dashboard-brand">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 8v3m4-5v5m4-2v2M8 17l2.5-3 2 1.5L17 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <p class="dash-kicker">MEMBER AREA</p>
+            <h2>YourJournal Dashboard</h2>
+          </div>
+        </div>
+        <div class="dashboard-header-actions">
+          <span class="user-badge">
+            <span class="user-avatar" id="dashAvatar">J</span>
+            <span id="dashUserName">Trader</span>
+          </span>
+          <button type="button" class="btn btn-ghost btn-small" id="dashboardClose">Close</button>
+        </div>
+      </header>
+
+      <div class="dashboard-body">
+        <div class="dash-welcome">
+          <p class="eyebrow">Live journal</p>
+          <h1>Your trades, in focus.</h1>
+          <p>Log a trade below and every number on this dashboard updates instantly.</p>
+        </div>
+
+        <div class="dashboard-layout">
+          <form class="card dash-form-card" id="dashTradeForm" novalidate data-broker-only>
+            <h3>Log a trade</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="dashSymbol">Symbol</label>
+                <input type="text" id="dashSymbol" name="symbol" placeholder="SYMBOL" maxlength="10" autocomplete="off" aria-describedby="dashSymbolError" />
+                <p class="field-error" id="dashSymbolError"></p>
+              </div>
+              <div class="field">
+                <label for="dashSide">Side</label>
+                <select id="dashSide" name="side">
+                  <option value="long">Long</option>
+                  <option value="short">Short</option>
+                </select>
+              </div>
+              <div class="field field--full">
+                <label for="dashSetup">Setup</label>
+                <input type="text" id="dashSetup" name="setup" placeholder="Opening Drive" maxlength="40" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="dashEntry">Entry</label>
+                <input type="number" id="dashEntry" name="entry" placeholder="118.20" step="any" inputmode="decimal" aria-describedby="dashEntryError" />
+                <p class="field-error" id="dashEntryError"></p>
+              </div>
+              <div class="field">
+                <label for="dashExit">Exit</label>
+                <input type="number" id="dashExit" name="exit" placeholder="126.40" step="any" inputmode="decimal" aria-describedby="dashExitError" />
+                <p class="field-error" id="dashExitError"></p>
+              </div>
+              <div class="field">
+                <label for="dashSize">Size</label>
+                <input type="number" id="dashSize" name="size" placeholder="100" step="any" inputmode="decimal" aria-describedby="dashSizeError" />
+                <p class="field-error" id="dashSizeError"></p>
+              </div>
+              <div class="field">
+                <label for="dashRisk">Risk ($)</label>
+                <input type="number" id="dashRisk" name="risk" placeholder="700" step="any" inputmode="decimal" />
+              </div>
+              <div class="field">
+                <label for="dashStopLoss">Stop loss (optional)</label>
+                <input type="number" id="dashStopLoss" name="stopLoss" placeholder="116.00" step="any" inputmode="decimal" />
+              </div>
+              <div class="field">
+                <label for="dashDefaultRisk">Default risk %</label>
+                <input type="number" id="dashDefaultRisk" name="defaultRiskPct" value="1" min="0.1" max="100" step="0.1" inputmode="decimal" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Add trade</button>
+            <p class="form-note" id="dashNote" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="dash-main">
+            <div class="equity-cards">
+              <div class="card equity-card">
+                <div class="equity-card-head">
+                  <p>STARTING BALANCE</p>
+                  <button type="button" class="icon-btn" id="editBalance" aria-label="Edit starting balance" title="Edit starting balance">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m13.5 7.5 3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </button>
+                </div>
+                <strong id="dashStartingBalance">$10,000</strong>
+                <div class="balance-edit" id="balanceEdit" hidden>
+                  <label class="sr-only" for="balanceInput">Starting balance</label>
+                  <input type="number" id="balanceInput" min="0" step="any" placeholder="10000" />
+                  <button type="button" class="btn btn-primary btn-small" id="saveBalance">Save</button>
+                </div>
+                <small id="dashBrokerName">Main Account · Demo Broker</small>
+              </div>
+
+              <div class="card equity-card equity-card--primary">
+                <div class="equity-card-head">
+                  <p>CURRENT ACCOUNT EQUITY</p>
+                  <span class="equity-badge" id="dashEquityBadge">+0.0% growth</span>
+                </div>
+                <strong id="dashEquity">$10,000</strong>
+                <small id="dashEquityBreakdown">Realized +$0 · Unrealized +$0</small>
+              </div>
+            </div>
+
+            <div class="card curve-card">
+              <div class="card-head">
+                <div>
+                  <p class="card-eyebrow">EQUITY CURVE</p>
+                  <h3>Account equity</h3>
+                </div>
+                <strong id="dashCurveValue" class="up">$10,000</strong>
+              </div>
+              <svg class="equity-curve" id="dashEquityCurve" viewBox="0 0 600 200" preserveAspectRatio="none" role="img" aria-label="Account equity curve">
+                <defs>
+                  <linearGradient id="dashEqLine" x1="0" y1="0" x2="600" y2="0">
+                    <stop offset="0" stop-color="#635BFF" />
+                    <stop offset="1" stop-color="#10B981" />
+                  </linearGradient>
+                  <linearGradient id="dashEqFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#635BFF" stop-opacity=".28" />
+                    <stop offset="1" stop-color="#635BFF" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path id="dashCurveArea" fill="url(#dashEqFill)" d="" />
+                <path id="dashCurveLine" fill="none" stroke="url(#dashEqLine)" stroke-width="2.5" stroke-linejoin="round" d="" />
+                <circle id="dashCurveDot" r="4" fill="#10B981" stroke="#0B0D14" stroke-width="2" cx="0" cy="0" />
+              </svg>
+              <div class="curve-axis">
+                <span>Starting balance</span>
+                <span id="dashCurveTrades">0 closed trades</span>
+              </div>
+            </div>
+
+            <div class="metrics-strip">
+              <div><p>AVG WIN</p><strong id="dashAvgWin">—</strong></div>
+              <div><p>AVG LOSS</p><strong id="dashAvgLoss">—</strong></div>
+              <div><p>LARGEST WIN</p><strong id="dashLargestWin">—</strong></div>
+              <div><p>LARGEST LOSS</p><strong id="dashLargestLoss">—</strong></div>
+              <div><p>EXPECTANCY</p><strong id="dashExpectancy">—</strong></div>
+            </div>
+
+            <div class="summary-grid dash-stats">
+              <div class="card summary-card">
+                <p>Net P&amp;L</p>
+                <strong id="dashNet">—</strong>
+              </div>
+              <div class="card summary-card">
+                <p>Win Rate</p>
+                <strong id="dashWin">—</strong>
+              </div>
+              <div class="card summary-card">
+                <p>Avg R:R</p>
+                <strong id="dashAvgR">—</strong>
+              </div>
+              <div class="card summary-card">
+                <p>Profit Factor</p>
+                <strong id="dashPf">—</strong>
+              </div>
+              <div class="card summary-card">
+                <p>Total Closed Trades</p>
+                <strong id="dashCount">—</strong>
+              </div>
+            </div>
+
+            <div class="card locked-state" id="dashLocked">
+              <span class="locked-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7"/></svg>
+              </span>
+              <h3>Connect your broker to see your trades.</h3>
+              <p>Log in and connect your broker account to view your real-time trade history and live equity.</p>
+              <button type="button" class="btn btn-primary" data-connect-broker>Log In / Connect Broker →</button>
+              <form class="broker-connect-form" id="brokerConnectForm" hidden>
+                <label class="sr-only" for="brokerName">Broker name</label>
+                <input type="text" id="brokerName" placeholder="Broker name (e.g. FTMO)" maxlength="40" />
+                <label class="sr-only" for="brokerAccountId">Account ID</label>
+                <input type="text" id="brokerAccountId" placeholder="Account #" maxlength="40" />
+                <button type="submit" class="btn btn-primary btn-small">Connect Broker</button>
+                <p class="connect-note" id="connectNote" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <div class="card open-positions-card reveal" data-broker-only id="openPositionsCard">
+              <div class="card-head">
+                <div>
+                  <p class="card-eyebrow">BROKER FEED</p>
+                  <h3>Open Running Positions</h3>
+                </div>
+                <span class="mock-badge" id="openPositionsCount">0 open</span>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr><th scope="col">Symbol</th><th scope="col">Side</th><th scope="col">Size</th><th scope="col">Entry</th><th scope="col">Current</th><th scope="col">Unrealized</th></tr>
+                  </thead>
+                  <tbody id="openPositionsRows"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card dash-table-card reveal" data-broker-only id="dashTradeLogCard">
+              <div class="card-head">
+                <div>
+                  <p class="card-eyebrow">CONNECTED BROKER</p>
+                  <h3>Trade log</h3>
+                </div>
+                <div class="log-tools">
+                  <span class="mock-badge mock-badge--green" id="dashBrokerBadge">Not connected</span>
+                  <button type="button" class="text-btn" id="disconnectBroker">Disconnect</button>
+                  <span class="mock-badge" id="dashLogCount">0 trades</span>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Trade</th>
+                      <th scope="col">Setup</th>
+                      <th scope="col">Date</th>
+                      <th scope="col">SL / Risk</th>
+                      <th scope="col">P&amp;L</th>
+                      <th scope="col">R</th>
+                      <th scope="col"><span class="sr-only">Actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashRows"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
